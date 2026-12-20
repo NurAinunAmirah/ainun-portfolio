@@ -1,0 +1,12 @@
+:root {
+  --color-obsidian: #0A0908;
+  --color-slate: #22333B;
+  --color-ivory: #EAE0D5;
+  --color-sand: #C6AC8F;
+  --color-umber: #5E503F;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --page-width: 1440px;
+  --page-gutter: clamp(1.25rem, 5.5vw, 6rem);
+}

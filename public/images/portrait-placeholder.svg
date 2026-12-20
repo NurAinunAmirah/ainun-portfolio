@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-labelledby="title desc">
+<title id="title">Portrait placeholder</title><desc id="desc">Replace this placeholder with Ainun Amirah's professional portrait.</desc>
+<rect width="600" height="800" fill="#22333B"/>
+<circle cx="300" cy="270" r="112" fill="#5E503F"/>
+<path d="M92 800c14-180 88-278 208-278s194 98 208 278" fill="#5E503F"/>
+<path d="M0 0h600v800H0z" fill="none" stroke="#C6AC8F" stroke-width="2" opacity=".35"/>
+<text x="300" y="700" text-anchor="middle" fill="#EAE0D5" font-family="monospace" font-size="19" letter-spacing="4">PORTRAIT TO COME</text>
+</svg>
