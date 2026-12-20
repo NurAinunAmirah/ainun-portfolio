@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
 import { ArrowDownRight, ArrowUpRight, ArrowRight, Menu, X, Github, Linkedin, Mail } from "lucide-react";
 import "./styles/animations.css";
+import { Link } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import ProjectPage from "./pages/ProjectPage";
 
 const projects = [
   {
     number: "01",
     type: "AI ENGINEERING",
     name: "ELYSIAN",
+    slug: "elysian",
     description: "A locally operated AI assistant exploring language models, voice interaction and application integration.",
     stack: ["Python", "PyTorch", "FastAPI", "Spring Boot", "React"],
     status: "COMPLETED BUILD",
@@ -16,6 +20,7 @@ const projects = [
     number: "02",
     type: "CYBERSECURITY ANALYTICS",
     name: "BADAR",
+    slug: "badar",
     description: "A cybersecurity data intelligence dashboard concept focused on turning network activity into understandable insights.",
     stack: ["React", "TypeScript", "Data Visualization"],
     status: "IN DEVELOPMENT",
@@ -39,7 +44,7 @@ const expertise = [
   { index: "04", title: "AI & Experimentation", detail: "Python · PyTorch · Local LLMs · API Integration" },
 ];
 
-function App() {
+function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -114,7 +119,13 @@ function App() {
                   <div className="tag-list">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div>
                 </div>
                 <div className="project-meta"><span>{project.status}</span><small>{project.note}</small></div>
-                <span className="project-arrow"><ArrowUpRight size={22} /></span>
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="project-arrow"
+                  aria-label={`View ${project.name} project details`}
+                >
+                  <ArrowUpRight size={22} />
+                </Link>
               </article>
             ))}
           </div>
@@ -149,16 +160,27 @@ function App() {
           <p className="disclaimer">Technologies listed reflect experience and active learning; proficiency varies by tool and project.</p>
         </section>
 
-        {/* <section className="experience-section section-wrap" id="experience">
+        <section className="experience-section section-wrap" id="experience">
           <div className="section-heading reveal">
             <p className="eyebrow">04 / EXPERIENCE</p>
-            <div><h2>Learning through <em>building.</em></h2></div>
+            <div>
+              <h2>Learning through <em>building.</em></h2>
+            </div>
           </div>
+
           <div className="experience-entry reveal">
-            <div><p className="eyebrow">JANUARY 2023 — PRESENT</p><h3>Software Developer</h3><p className="company">Software Wizards (M) Sdn. Bhd.</p></div>
-            <p className="experience-copy">Professional software development experience involving application development, Java technologies, backend integration and database-driven systems. Detailed responsibilities and project contributions will be added with verified examples.</p>
+            <div>
+              <p className="eyebrow">TECHNICAL EXPERTISE</p>
+              <h3>Software Development</h3>
+            </div>
+
+            <p className="experience-copy">
+              Experience in developing software applications, building backend
+              solutions, integrating APIs, managing databases and solving
+              technical problems through practical engineering.
+            </p>
           </div>
-        </section> */}
+        </section>
 
         <section className="contact-section section-wrap" id="contact">
           <div className="contact-inner reveal">
@@ -181,6 +203,15 @@ function App() {
         <span>© {new Date().getFullYear()} AINUN AMIRAH</span>
       </footer>
     </>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/projects/:slug" element={<ProjectPage />} />
+    </Routes>
   );
 }
 
