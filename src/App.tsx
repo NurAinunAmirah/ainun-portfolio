@@ -21,15 +21,15 @@ const projects = [
     status: "IN DEVELOPMENT",
     note: "Portfolio project",
   },
-  {
-    number: "03",
-    type: "SOFTWARE QUALITY",
-    name: "MINI SONARQUBE",
-    description: "An exploration of static analysis, code quality rules and cross-file software analysis.",
-    stack: ["Java", "Analysis Engine", "React"],
-    status: "PLANNING",
-    note: "Portfolio project",
-  },
+  // {
+  //   number: "03",
+  //   type: "SOFTWARE QUALITY",
+  //   name: "MINI SONARQUBE",
+  //   description: "An exploration of static analysis, code quality rules and cross-file software analysis.",
+  //   stack: ["Java", "Analysis Engine", "React"],
+  //   status: "PLANNING",
+  //   note: "Portfolio project",
+  // },
 ];
 
 const expertise = [
@@ -143,13 +143,13 @@ function App() {
           </div>
           <div className="expertise-list">
             {expertise.map((item) => <div className="expertise-row reveal" key={item.index}>
-              <span className="project-number">{item.index}</span><h3>{item.title}</h3><p>{item.detail}</p><ArrowUpRight className="expertise-arrow" size={18} />
+              <span className="project-number">{item.index}</span><h3>{item.title}</h3><p>{item.detail}</p>
             </div>)}
           </div>
           <p className="disclaimer">Technologies listed reflect experience and active learning; proficiency varies by tool and project.</p>
         </section>
 
-        <section className="experience-section section-wrap" id="experience">
+        {/* <section className="experience-section section-wrap" id="experience">
           <div className="section-heading reveal">
             <p className="eyebrow">04 / EXPERIENCE</p>
             <div><h2>Learning through <em>building.</em></h2></div>
@@ -158,14 +158,14 @@ function App() {
             <div><p className="eyebrow">JANUARY 2023 — PRESENT</p><h3>Software Developer</h3><p className="company">Software Wizards (M) Sdn. Bhd.</p></div>
             <p className="experience-copy">Professional software development experience involving application development, Java technologies, backend integration and database-driven systems. Detailed responsibilities and project contributions will be added with verified examples.</p>
           </div>
-        </section>
+        </section> */}
 
         <section className="contact-section section-wrap" id="contact">
           <div className="contact-inner reveal">
             <p className="eyebrow">05 / CONTACT</p>
             <h2>Have a problem<br />worth <em>solving?</em></h2>
             <p>I'm interested in meaningful engineering challenges and opportunities to build useful software.</p>
-            <a className="button button-primary" href="mailto:hello@example.com">LET'S TALK <ArrowUpRight size={15} /></a>
+            <a className="button button-primary" href="mailto:n.ainunamirah@gmail.com">LET'S TALK <ArrowUpRight size={15} /></a>
           </div>
         </section>
       </main>
@@ -176,8 +176,8 @@ function App() {
         <div className="social-links">
           <a href="https://github.com/NurAinunAmirah" aria-label="GitHub"><Github size={17} /></a>
           <a href="https://www.linkedin.com/in/ainunamirah/" aria-label="LinkedIn"><Linkedin size={17} /></a>
-          <a href="n.ainunamirah@gmail.com" aria-label="Email"><Mail size={17} /></a>
-        </div>
+          <a href="mailto:n.ainunamirah@gmail.com" aria-label="Email"><Mail size={17} /></a>
+        </div>  
         <span>© {new Date().getFullYear()} AINUN AMIRAH</span>
       </footer>
     </>
